@@ -2,7 +2,7 @@ import logging
 import sys
 from functools import reduce
 
-from util import parse_args, read_lines
+from util import setup
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -39,15 +39,7 @@ def part_2(data: list):
 
 
 if __name__ == "__main__":
-    # check all args for verbose flag
-    verbose, filename = parse_args(sys.argv)
-    if verbose:
-        logger.setLevel(logging.DEBUG)
-    if filename is None:
-        logger.fatal("Missing file name")
-        sys.exit(1)
-
-    data = read_lines(filename)
+    data = setup(sys.argv, logger)
     data = parse_input(data)
     logger.info(f"part 1: {part_1(data)}")
     logger.info(f"part 2: {part_2(data)}")
