@@ -30,7 +30,7 @@ def part_1(data: str):
 def part_2(data: str):
     reversed = [waypoints[i] for i in range(0, -6, -1)]
     for l in data:
-      l = ''.join(sorted(list(l), key=lambda x: reversed.index(x)))
+      l = ''.join(sorted(l, key=lambda x: reversed.index(x)))
       current = 'r'
       distance = 0
 
